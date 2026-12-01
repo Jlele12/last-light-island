@@ -14,6 +14,10 @@ const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 mkdirSync(out, { recursive: true });
+if (!existsSync(join(here, 'game'))) {
+  console.error('main.ts: game/ is missing beside this file — nothing to hand in');
+  process.exitCode = 1;
+}
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) {
   mkdirSync(join(out, 'screenshots'), { recursive: true });
