@@ -18,11 +18,20 @@ and only a burning campfire cuts through it.
 ## Run it
 
 ```sh
-# no build step, no dependencies — just open the game
-open index.html        # macOS
-xdg-open index.html    # Linux
-# or serve it:
-python3 -m http.server 8080   # then visit http://localhost:8080
+# no build step, no dependencies — open the game directly
+xdg-open game/index.html     # Linux (or double-click it / `open` on macOS)
+# or serve it and visit http://localhost:8080
+cd game && python3 -m http.server 8080
+```
+
+## Hand-in
+
+`main.ts` (Node 22, standard library only) is the entrypoint the grader runs: it
+copies `game/` and `screenshots/` into the output directory and writes
+`dossier.json` with the vendored make.fun library:
+
+```sh
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
 ## How to play
@@ -41,11 +50,12 @@ nightfall, scale with the day count, and keep their distance from lit fires. Sur
 
 | File | What it does |
 | --- | --- |
-| `index.html` | page shell, HUD bars, crafting bar, overlay |
-| `css/style.css` | dark UI theme, HUD/crafting/overlay styling |
-| `js/world.js` | seeded island generation (mulberry32), day/night clock, water |
-| `js/entities.js` | player, wolf AI (fire-repelled, shelter-aware), survival stats, canvas rendering |
-| `js/main.js` | game loop, input, gathering, crafting recipes, HUD wiring, win/lose flow |
+| `main.ts` | Node 22 entrypoint: hands `game/` + `screenshots/` in and writes `dossier.json` |
+| `game/index.html` | page shell, HUD bars, crafting bar, overlay |
+| `game/css/style.css` | dark UI theme, HUD/crafting/overlay styling |
+| `game/js/world.js` | seeded island generation (mulberry32), day/night clock, water |
+| `game/js/entities.js` | player, wolf AI (fire-repelled, shelter-aware), survival stats, canvas rendering |
+| `game/js/main.js` | game loop, input, gathering, crafting recipes, HUD wiring, win/lose flow |
 
 ---
 

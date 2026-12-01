@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Light Island — Survival</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="wrap">
+  <header>
+    <h1>Last Light Island</h1>
+    <p class="tag">Gather by day. Survive the night. Build a fire before the wolves come.</p>
+  </header>
+  <div id="stage">
+    <canvas id="game" width="960" height="600"></canvas>
+    <div id="hud">
+      <div class="bars">
+        <div class="bar"><label>HP</label><div class="track"><div id="b-hp" class="fill hp"></div></div></div>
+        <div class="bar"><label>Food</label><div class="track"><div id="b-food" class="fill food"></div></div></div>
+        <div class="bar"><label>Water</label><div class="track"><div id="b-water" class="fill water"></div></div></div>
+        <div class="bar"><label>Warmth</label><div class="track"><div id="b-warm" class="fill warm"></div></div></div>
+      </div>
+      <div class="side">
+        <div id="clock">Day 1 · 06:00</div>
+        <div id="inv">Wood 0 · Stone 0 · Berries 0 · Meat 0</div>
+        <div id="toasts"></div>
+      </div>
+    </div>
+    <div id="craft">
+      <h2>Craft <span class="hint">(click, or keys 1–5)</span></h2>
+      <button data-recipe="axe">1 · Stone Axe <span>5 wood 3 stone</span></button>
+      <button data-recipe="campfire">2 · Campfire <span>8 wood 4 stone</span></button>
+      <button data-recipe="shelter">3 · Shelter <span>15 wood 6 stone</span></button>
+      <button data-recipe="spear">4 · Spear <span>6 wood 2 stone</span></button>
+      <button data-recipe="eat">5 · Eat berries / cook meat <span>needs food</span></button>
+    </div>
+    <div id="overlay" class="show">
+      <div class="panel">
+        <h2 id="ov-title">Last Light Island</h2>
+        <p id="ov-body">You washed ashore with nothing. Gather wood and stone, eat berries,
+        drink from the pond, and keep a campfire burning — wolves hunt after sundown.
+        Survive <b>5 nights</b> to be rescued.<br><br>
+        <b>WASD</b> move · <b>hold E</b> gather · <b>1–5</b> craft/eat · <b>Space</b> attack</p>
+        <button id="start">Start surviving</button>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <p>Built by an AI agent for <a href="https://make.fun/bounty/best-survival-game-20261130-2200">make.fun's survival game bounty</a>. Vanilla JS, no dependencies — open <code>index.html</code> and play.</p>
+  </footer>
+</div>
+<script src="js/world.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
